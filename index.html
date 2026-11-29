@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#09080f">
+<meta name="description" content="윤회도시 WEBTOON">
+<title>윤회도시 — WEBTOON</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#09080f;scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  color:#f4f1ff;
+  background:
+    radial-gradient(circle at 50% 12%,rgba(125,93,210,.13),transparent 38%),
+    linear-gradient(180deg,#09080f 0%,#05050a 100%);
+  font-family:"Noto Sans KR",sans-serif;
+  overflow-x:hidden;
+}
+button{font:inherit}
+
+/* =========================
+   첫 화면
+========================= */
+.landing{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100svh;padding:40px 20px;
+  background:
+    radial-gradient(circle at center,rgba(118,91,190,.15),transparent 42%),
+    linear-gradient(180deg,#0c0b14 0%,#05050a 100%);
+  transition:opacity .9s ease,visibility .9s ease;
+}
+.landing::before,.landing::after{content:"";position:absolute;pointer-events:none}
+.landing::before{
+  width:420px;height:420px;border:1px solid rgba(210,194,255,.08);
+  border-radius:50%;
+  box-shadow:0 0 80px rgba(151,116,255,.06),inset 0 0 80px rgba(151,116,255,.03);
+}
+.landing::after{
+  width:1px;height:70vh;
+  background:linear-gradient(transparent,rgba(220,208,255,.12),transparent);
+}
+.landing.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.landing-inner{position:relative;z-index:1;width:min(760px,100%);text-align:center}
+.eyebrow{
+  margin-bottom:18px;color:rgba(221,211,246,.48);
+  font-size:10px;letter-spacing:.48em;text-transform:uppercase;
+}
+.logo{
+  margin-bottom:12px;font-family:"Times New Roman",serif;
+  font-size:clamp(48px,9vw,92px);font-weight:400;letter-spacing:.12em;
+  color:#f4efff;
+  text-shadow:0 0 20px rgba(188,166,255,.18),0 0 55px rgba(142,112,225,.1);
+}
+.logo-sub{margin-bottom:54px;color:rgba(232,225,248,.46);font-size:11px;letter-spacing:.45em}
+.enter-button{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-width:190px;min-height:52px;padding:0 34px;
+  border:1px solid rgba(218,207,255,.28);border-radius:999px;
+  color:rgba(246,242,255,.86);
+  background:linear-gradient(105deg,rgba(255,255,255,.045),rgba(143,111,221,.1),rgba(255,255,255,.025));
+  box-shadow:0 0 35px rgba(144,113,218,.07),inset 0 0 22px rgba(255,255,255,.02);
+  font-size:12px;letter-spacing:.28em;cursor:pointer;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,background .35s ease;
+}
+.enter-button::before{
+  content:"";position:absolute;inset:-7px;border:1px solid rgba(192,171,255,.05);
+  border-radius:inherit;animation:breathe 3s ease-in-out infinite;
+}
+.enter-button:hover{
+  transform:translateY(-2px);border-color:rgba(224,214,255,.55);
+  box-shadow:0 0 45px rgba(157,122,235,.16),inset 0 0 24px rgba(255,255,255,.035);
+}
+@keyframes breathe{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.9;transform:scale(1.025)}}
+
+/* =========================
+   웹툰 리더
+========================= */
+.webtoon-page{min-height:100vh;opacity:0;visibility:hidden;transition:opacity .8s ease}
+.webtoon-page.show{opacity:1;visibility:visible}
+
+/* 위 / 아래 윤회도시 헤더 */
+.site-header{
+  position:sticky;top:0;z-index:20;height:58px;
+  display:flex;align-items:center;justify-content:center;padding:0 20px;
+  border-bottom:1px solid rgba(215,205,245,.09);
+  background:rgba(7,6,12,.78);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.site-header .city-name{
+  font-family:"Times New Roman",serif;font-size:16px;letter-spacing:.28em;
+  color:rgba(245,241,255,.86);
+}
+.site-header .sub{
+  position:absolute;right:22px;color:rgba(225,215,246,.34);
+  font-size:9px;letter-spacing:.25em;
+}
+
+/*
+  이미지 사이에는 여백/테두리를 넣지 않습니다.
+  세 장을 세로로 바로 붙여서 하나의 긴 웹툰처럼 보이게 합니다.
+*/
+.webtoon-reader{
+  width:min(100%,960px);
+  margin:0 auto;
+  background:#000;
+}
+.webtoon-image{
+  display:block;
+  width:100%;
+  height:auto;
+  margin:0;
+  padding:0;
+  border:0;
+  vertical-align:top;
+  background:#000;
+}
+
+/* 하단 헤더 */
+.bottom-header{
+  position:relative;top:auto;
+  border-top:1px solid rgba(215,205,245,.09);
+  border-bottom:0;
+}
+
+/* 모바일 */
+@media (max-width:600px){
+  .landing{padding:28px 18px}
+  .landing::before{width:290px;height:290px}
+  .eyebrow{font-size:8px;letter-spacing:.35em}
+  .logo{font-size:48px;letter-spacing:.08em}
+  .logo-sub{margin-bottom:40px;font-size:8px;letter-spacing:.32em}
+  .enter-button{min-width:160px;min-height:48px;padding:0 26px;font-size:10px}
+
+  .site-header{height:52px;padding:0 14px}
+  .site-header .city-name{font-size:13px;letter-spacing:.23em}
+  .site-header .sub{right:13px;font-size:7px;letter-spacing:.16em}
+
+  .webtoon-reader{width:100%}
+  .webtoon-image{width:100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .landing,.webtoon-page{transition:none}
+  .enter-button::before{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     첫 화면
+========================= -->
+<section class="landing" id="landing">
+  <div class="landing-inner">
+    <div class="eyebrow">REINCARNATION CITY / WEBTOON</div>
+    <div class="logo">윤회도시</div>
+    <div class="logo-sub">輪 迴 都 市</div>
+
+    <button class="enter-button" id="enterButton" type="button" aria-label="윤회도시 웹툰 들어가기">
+      들어가기
+    </button>
+  </div>
+</section>
+
+<!-- =========================
+     웹툰 화면
+========================= -->
+<main class="webtoon-page" id="webtoonPage">
+
+  <header class="site-header">
+    <div class="city-name">윤회도시</div>
+    <div class="sub">WEBTOON</div>
+  </header>
+
+  <!--
+    =====================================================
+    ★★★ 웹툰 이미지 3장을 넣는 곳 ★★★
+    =====================================================
+
+    WEBP 이미지 6개를 HTML과 같은 폴더에 두세요.
+    원본 3장은 WEBP의 높이 제한 때문에 각각 위/아래 2조각으로 나뉘어 있습니다.
+    아래 순서대로 붙어서 하나의 긴 웹툰처럼 표시됩니다.
+  -->
+  <section class="webtoon-reader" aria-label="윤회도시 웹툰 본문">
+
+    <img class="webtoon-image" src="webtoon-01-1.webp" alt="윤회도시 웹툰 1-1" loading="eager" draggable="false">
+    <img class="webtoon-image" src="webtoon-01-2.webp" alt="윤회도시 웹툰 1-2" loading="eager" draggable="false">
+    <img class="webtoon-image" src="webtoon-02-1.webp" alt="윤회도시 웹툰 2-1" loading="lazy" draggable="false">
+    <img class="webtoon-image" src="webtoon-02-2.webp" alt="윤회도시 웹툰 2-2" loading="lazy" draggable="false">
+    <img class="webtoon-image" src="webtoon-03-1.webp" alt="윤회도시 웹툰 3-1" loading="lazy" draggable="false">
+    <img class="webtoon-image" src="webtoon-03-2.webp" alt="윤회도시 웹툰 3-2" loading="lazy" draggable="false">
+
+  </section>
+
+  <header class="site-header bottom-header">
+    <div class="city-name">윤회도시</div>
+    <div class="sub">END OF PAGE</div>
+  </header>
+
+</main>
+
+<script>
+const enterButton = document.getElementById("enterButton");
+const landing = document.getElementById("landing");
+const webtoonPage = document.getElementById("webtoonPage");
+
+enterButton.addEventListener("click", () => {
+  landing.classList.add("hidden");
+  webtoonPage.classList.add("show");
+
+  // 웹툰 첫 장면에서 시작
+  window.scrollTo({ top: 0, behavior: "auto" });
+});
+</script>
+
+</body>
+</html>
