@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05050a">
+<title>윤회도시 — WEBTOON</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#05050a;scroll-behavior:smooth}
+body{
+  min-height:100vh;color:#f5f1ff;background:#05050a;
+  font-family:"Noto Sans KR",sans-serif;overflow-x:hidden;
+}
+button{font:inherit}
+
+.landing{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100svh;padding:28px 20px;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(126,96,220,.13),transparent 38%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.025),transparent 55%),
+    linear-gradient(180deg,#090812 0%,#020207 100%);
+  overflow:hidden;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+.landing.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+.landing::before{
+  content:"";position:absolute;width:min(66vw,620px);height:min(66vw,620px);
+  border:1px solid rgba(214,202,255,.08);border-radius:50%;
+  box-shadow:0 0 90px rgba(132,104,226,.06),inset 0 0 90px rgba(132,104,226,.025);
+}
+.landing::after{
+  content:"";position:absolute;width:1px;height:72vh;
+  background:linear-gradient(transparent,rgba(224,214,255,.13),transparent);
+}
+.landing-inner{position:relative;z-index:2;width:min(760px,100%);text-align:center}
+
+.eyebrow{
+  margin-bottom:18px;color:rgba(224,215,246,.38);
+  font-size:9px;letter-spacing:.48em;text-transform:uppercase
+}
+.logo{
+  margin-bottom:12px;font-family:"Times New Roman",serif;
+  font-size:clamp(48px,9vw,92px);font-weight:400;letter-spacing:.12em;
+  color:#f5f0ff;text-shadow:0 0 22px rgba(190,169,255,.18),0 0 60px rgba(142,112,225,.1)
+}
+.logo-sub{margin-bottom:38px;color:rgba(232,225,248,.38);font-size:10px;letter-spacing:.42em}
+
+.countdown-label{
+  margin-bottom:10px;color:rgba(229,221,250,.32);
+  font-size:8px;letter-spacing:.42em
+}
+.countdown{
+  color:rgba(246,241,255,.92);
+  font-family:"Times New Roman",serif;
+  font-size:clamp(44px,10vw,86px);
+  line-height:1;letter-spacing:.12em;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 24px rgba(186,166,255,.16);
+  margin-bottom:34px;
+}
+.countdown.critical{
+  animation:timerPulse .8s ease-in-out infinite alternate;
+}
+@keyframes timerPulse{
+  from{opacity:.72;text-shadow:0 0 16px rgba(190,170,255,.08)}
+  to{opacity:1;text-shadow:0 0 35px rgba(210,195,255,.32)}
+}
+
+.enter-button{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-width:190px;min-height:52px;padding:0 34px;
+  border:1px solid rgba(218,207,255,.25);border-radius:999px;
+  color:rgba(246,242,255,.82);
+  background:linear-gradient(105deg,rgba(255,255,255,.035),rgba(143,111,221,.09),rgba(255,255,255,.02));
+  box-shadow:0 0 35px rgba(144,113,218,.055),inset 0 0 22px rgba(255,255,255,.018);
+  font-size:11px;letter-spacing:.28em;cursor:pointer;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.enter-button::before{
+  content:"";position:absolute;inset:-7px;border:1px solid rgba(192,171,255,.045);
+  border-radius:inherit;animation:breathe 3s ease-in-out infinite;
+}
+.enter-button:hover{
+  transform:translateY(-2px);border-color:rgba(224,214,255,.5);
+  box-shadow:0 0 45px rgba(157,122,235,.15),inset 0 0 24px rgba(255,255,255,.03)
+}
+@keyframes breathe{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.85;transform:scale(1.025)}}
+
+.glitch-overlay{
+  position:fixed;inset:0;z-index:200;display:none;
+  background:#030308;overflow:hidden;pointer-events:none
+}
+.glitch-overlay.active{display:block;animation:glitchFlash 1.05s steps(1,end) forwards}
+.glitch-overlay::before,.glitch-overlay::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.045) 5px,transparent 6px);
+  opacity:.35
+}
+.glitch-overlay::after{
+  background:linear-gradient(90deg,transparent 0 42%,rgba(185,155,255,.15) 43%,transparent 44%,transparent 66%,rgba(100,210,255,.12) 67%,transparent 68%);
+  mix-blend-mode:screen;animation:glitchSweep .18s steps(2,end) infinite
+}
+.glitch-word{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-family:"Times New Roman",serif;font-size:clamp(36px,9vw,90px);
+  letter-spacing:.16em;color:#f5f0ff;opacity:.86;
+  text-shadow:-4px 0 rgba(255,70,120,.35),4px 0 rgba(80,190,255,.3)
+}
+@keyframes glitchFlash{
+  0%{opacity:0}8%{opacity:1}14%{opacity:.2}21%{opacity:1}29%{opacity:.45}
+  39%{opacity:1}51%{opacity:.18}65%{opacity:1}82%{opacity:.65}100%{opacity:0}
+}
+@keyframes glitchSweep{
+  0%{transform:translateX(-12%)}100%{transform:translateX(12%)}
+}
+
+.webtoon-page{display:none;min-height:100vh;background:#030308}
+.webtoon-page.show{display:block;animation:pageReveal .7s ease both}
+@keyframes pageReveal{
+  from{opacity:0;filter:brightness(1.8) blur(2px)}
+  to{opacity:1;filter:brightness(1) blur(0)}
+}
+
+.site-header{
+  position:sticky;top:0;z-index:20;height:58px;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 20px;border-bottom:1px solid rgba(215,205,245,.09);
+  background:rgba(7,6,12,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+}
+.city-name{
+  font-family:"Times New Roman",serif;font-size:16px;
+  letter-spacing:.28em;color:rgba(245,241,255,.86)
+}
+.sub{
+  position:absolute;right:22px;color:rgba(225,215,246,.3);
+  font-size:8px;letter-spacing:.25em
+}
+
+.webtoon-wrap{width:100%;max-width:1100px;margin:0 auto;padding:50px 24px 0}
+.webtoon-title{text-align:center;margin-bottom:28px}
+.webtoon-title .small{
+  display:block;margin-bottom:8px;color:rgba(221,211,246,.34);
+  font-size:8px;letter-spacing:.38em
+}
+.webtoon-title h1{
+  color:rgba(246,242,255,.9);font-family:"Times New Roman",serif;
+  font-size:clamp(25px,4vw,42px);font-weight:400;letter-spacing:.18em
+}
+
+/* 실제 웹툰 이미지 영역: 각 조각 사이에 틈을 만들지 않음 */
+.webtoon-images{width:100%;line-height:0;background:#000}
+.webtoon-images img{
+  display:block;width:100%;height:auto;margin:0;padding:0;
+  border:0;vertical-align:top
+}
+
+.bottom-header{position:relative;top:auto;border-top:1px solid rgba(215,205,245,.09);border-bottom:0;margin-top:0}
+
+@media(max-width:600px){
+  .landing{padding:24px 18px}
+  .landing::before{width:290px;height:290px}
+  .eyebrow{font-size:7px;letter-spacing:.35em}
+  .logo{font-size:48px;letter-spacing:.08em}
+  .logo-sub{margin-bottom:32px;font-size:8px;letter-spacing:.32em}
+  .countdown-label{font-size:7px}
+  .countdown{font-size:44px;letter-spacing:.08em;margin-bottom:30px}
+  .enter-button{min-width:160px;min-height:48px;padding:0 26px;font-size:10px}
+  .site-header{height:52px;padding:0 14px}
+  .city-name{font-size:13px;letter-spacing:.23em}
+  .sub{right:13px;font-size:7px;letter-spacing:.16em}
+  .webtoon-wrap{padding:32px 0 0}
+  .webtoon-title{padding:0 12px;margin-bottom:20px}
+  .webtoon-title .small{font-size:7px}
+  .webtoon-title h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<section class="landing" id="landing">
+  <div class="landing-inner">
+    <div class="eyebrow">REINCARNATION CITY / WEBTOON</div>
+    <div class="logo">윤회도시</div>
+    <div class="logo-sub">輪 迴 都 市</div>
+
+    <div class="countdown-label">WORLD COLLAPSE / REMAINING TIME</div>
+    <div class="countdown" id="countdown">72:00:00</div>
+
+    <button class="enter-button" id="enterButton" type="button">들여다보기</button>
+  </div>
+</section>
+
+<div class="glitch-overlay" id="glitchOverlay" aria-hidden="true">
+  <div class="glitch-word">RE:WIND</div>
+</div>
+
+<main class="webtoon-page" id="webtoonPage">
+  <header class="site-header">
+    <div class="city-name">윤회도시</div>
+    <div class="sub">WEBTOON</div>
+  </header>
+
+  <section class="webtoon-wrap">
+    <div class="webtoon-title">
+      <span class="small">REINCARNATION CITY</span>
+      <h1>윤회도시</h1>
+    </div>
+
+    <div class="webtoon-images">
+      <img src="webtoon-01-1.webp" alt="윤회도시 웹툰 1-1">
+      <img src="webtoon-01-2.webp" alt="윤회도시 웹툰 1-2">
+      <img src="webtoon-02-1.webp" alt="윤회도시 웹툰 2-1">
+      <img src="webtoon-02-2.webp" alt="윤회도시 웹툰 2-2">
+      <img src="webtoon-03-1.webp" alt="윤회도시 웹툰 3-1">
+      <img src="webtoon-03-2.webp" alt="윤회도시 웹툰 3-2">
+      <img src="webtoon-04-1.webp" alt="윤회도시 웹툰 4">
+    </div>
+  </section>
+
+  <header class="site-header bottom-header">
+    <div class="city-name">윤회도시</div>
+    <div class="sub">END OF PAGE</div>
+  </header>
+</main>
+
+<script>
+(() => {
+  const countdown = document.getElementById("countdown");
+  const enterButton = document.getElementById("enterButton");
+  const landing = document.getElementById("landing");
+  const glitch = document.getElementById("glitchOverlay");
+  const webtoon = document.getElementById("webtoonPage");
+
+  // 처음 화면은 요청대로 72:00:00에서 시작.
+  // 실제 시간이 지나면서 감소하며, 새로고침하면 다시 72시간에서 시작한다.
+  let totalSeconds = 72 * 60 * 60;
+
+  function renderTime() {
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    countdown.textContent =
+      String(h).padStart(2, "0") + ":" +
+      String(m).padStart(2, "0") + ":" +
+      String(s).padStart(2, "0");
+
+    if (totalSeconds <= 60 * 60) countdown.classList.add("critical");
+  }
+
+  renderTime();
+
+  const timer = setInterval(() => {
+    if (totalSeconds > 0) {
+      totalSeconds--;
+      renderTime();
+    }
+  }, 1000);
+
+  enterButton.addEventListener("click", () => {
+    enterButton.disabled = true;
+
+    // 버튼 클릭 순간 화면이 깨지면서 웹툰 화면으로 전환
+    glitch.classList.add("active");
+
+    setTimeout(() => {
+      landing.classList.add("hidden");
+    }, 360);
+
+    setTimeout(() => {
+      webtoon.classList.add("show");
+      window.scrollTo({top: 0, behavior: "instant"});
+      glitch.classList.remove("active");
+    }, 900);
+  });
+})();
+</script>
+
+</body>
+</html>
